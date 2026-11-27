@@ -7,7 +7,7 @@
 BeginPackage["CTS`Electrons`Thermal`"];
 
 
-ThermalElectronsParamsInitialization::usage = "ThermalElectronsParamsInitialization initializes the parametrs of the thermal electrons.";
+ThermalElectrons::usage = "ThermalElectrons is an association, that calculates suspectibility and spectral density of the thermal electrons.";
 
 
 Begin["`Private`"];
@@ -18,53 +18,37 @@ Needs["CTS`PlasmaDispersionFunction`"];
 Needs[     "CTS`ThermalCalculations`"];
 
 
-SpectralDensityS0[ElectronsThermalParams_Association, PlasmaParams_Association, K_, W_, delta_] := Module[{ L, Y, R, b0 },
+ThermalElectrons[PlasmaParams_Association, ThermalElectronsData_Association, K_, W_List, delta_] := Module[{ L, y, r, B0, SalpeterAlpha, H, S0 },
+
 
 L = Ceiling[
         (Sqrt[2 BoltzmannK PlasmaParams["Te"] K["kp"]^2 / ElectronMass] InverseErfc[Min[1, delta * PlasmaParams["Wce"] Pi^(-3/2) / 2 ]]) 
          / PlasmaParams["Wce"] 
     ];
 
- R = ThermalCalculationsR[(K["ks"] PlasmaParams["LarmorRe"])^2 / 2, L];
-b0 = ThermalCalculationsB0[R, L];
 
-Y = ThermalCalculationsY[W, PlasmaParams["Wce"], PlasmaParams["Vte"], K["kp"], L];
-
-
-Sqrt[2 Pi] / (PlasmaParams["Vte"] Abs[K["kp"]]) ( ThermalCalculationsS0Exp[Y, R, L] + Exp[-Y[[L + 1]]^2])/(1 + 2 b0)
-
-];
+ r = ThermalCalculationsR[(K["ks"] PlasmaParams["LarmorRe"])^2 / 2, L];
+B0 = ThermalCalculationsB0[r, L];
 
 
-SusceptibilityH[ElectronsThermalParams_Association, PlasmaParams_Association, K_, W_, delta_] := Module[{ L, Y, R, b0 },
-
-L = Ceiling[
-        (Sqrt[2 BoltzmannK PlasmaParams["Te"] K["kp"]^2 / ElectronMass] InverseErfc[Min[1, delta * PlasmaParams["Wce"] Pi^(-3/2) / 2 ]]) 
-         / PlasmaParams["Wce"] 
-    ];
-
- R = ThermalCalculationsR[(K["ks"] PlasmaParams["LarmorRe"])^2 / 2, L];
-b0 = ThermalCalculationsB0[R, L];
-
-Y = ThermalCalculationsY[W, PlasmaParams["Wce"], PlasmaParams["Vte"], K["kp"], L];
+y = ThermalCalculationsY[W, PlasmaParams["Wce"], PlasmaParams["Vte"], K["kp"], L];
 
 
 SalpeterAlpha = 1 / (K["k"] PlasmaParams["DebyeL"]);
 
 
-SalpeterAlpha^2 (
-   1 + ( W / (Sqrt[2] PlasmaParams["Vte"] K["kp"]) ) * (( ThermalCalculationsS0Z[ Y, R, L] + PlasmaDispersionFunctionZ[Y[[L + 1]]] ) / ( 1 + 2 b0 ))
-)
-
-];
+H = SalpeterAlpha^2 ( 1 + ( W / (Sqrt[2] PlasmaParams["Vte"] K["kp"]) ) * (( ThermalCalculationsS0Z[ y, r, L] + PlasmaDispersionFunctionZ[ y[[L + 1]] ] ) / ( 1 + 2 B0 )) );
 
 
-ThermalElectronsParamsInitialization[PlasmaParams_Association, DiagnosticParams_Association, ThermalElectronsData_Association] :=
+S0 = Sqrt[2 Pi] / (PlasmaParams["Vte"] Abs[K["kp"]]) ( ThermalCalculationsS0Exp[y, r, L] + Exp[ -y[[L + 1]]^2 ])/(1 + 2 B0);
 
+
+(*Return*)
 <|
-   "SpectralDensityS0" -> SpectralDensityS0,
-     "SusceptibilityH" -> SusceptibilityH
-|>;
+   "SpectralDensityS0" -> S0,
+     "SusceptibilityH" -> H
+|>
+];
 
 
 End[];
