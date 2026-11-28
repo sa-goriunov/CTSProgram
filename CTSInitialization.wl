@@ -15,6 +15,7 @@ Get[FileNameJoin[{NotebookDirectory[], "CTSSource", "CTSGeometricalFormFactor.wl
 Get[FileNameJoin[{NotebookDirectory[], "CTSSource", "CTSThermalCalculations.wl"}]];
 Get[FileNameJoin[{NotebookDirectory[], "CTSSource", "CTSFractions", "Electrons", "Thermal.wl"}]];
 Get[FileNameJoin[{NotebookDirectory[], "CTSSource", "CTSFractions", "Ions", "Thermal.wl"}]];
+Get[FileNameJoin[{NotebookDirectory[], "CTSSource", "CTSFractions", "Ions", "NBI.wl"}]];
 
 
 Get[FileNameJoin[{NotebookDirectory[], "CTSSource", "CTSBrightnessTemperature.wl"}]];
