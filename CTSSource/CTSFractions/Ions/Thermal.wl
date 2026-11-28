@@ -35,6 +35,7 @@ L = Table[
  r = Table[ ThermalCalculationsR[X[[i]], L[[i]]] , { i, Length[PlasmaParams["Ions"]]}];
 B0 = Table[ ThermalCalculationsB0[r[[i]], L[[i]]] , { i, Length[PlasmaParams["Ions"]]}];
 
+
 y = Table[ ThermalCalculationsY[W, PlasmaParams["Ions"][[i]]["Wci"], PlasmaParams["Ions"][[i]]["Vti"], K["kp"], L[[i]]], { i, Length[PlasmaParams["Ions"]]}];
 
 

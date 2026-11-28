@@ -13,7 +13,17 @@ PlasmaDispersionFunctionZ::usage = "PlasmaDispersionFunctionZ[x] calculates the 
 Begin["`Private`"];
 
 
-PlasmaDispersionFunctionZ[x_] := I Sqrt[Pi] Exp[- x^2] - 2 DawsonF[x];
+(*Src: NRL Plasma Formulary revised, J.D. Huba, 2004*)
+
+
+Z = U/. NDSolve[{ U'[z] == -2(1 + z U[z]), U[0] == I Sqrt[Pi] }, U, {z, -50, 50}][[1]];
+
+
+Attributes[PlasmaDispersionFunctionZ] = {Listable};
+PlasmaDispersionFunctionZ[x_] := If[ Abs[x] <= 50, 
+                                     Z[x],
+                                 (*else*) 
+                                     I Sqrt[Pi] Exp[- x^2] - 1 / x - 1 / (2 x^3)];
 
 
 End[];

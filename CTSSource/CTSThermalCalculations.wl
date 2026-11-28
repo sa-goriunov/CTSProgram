@@ -54,9 +54,9 @@ Do[ S = r[[i]] ( S + Exp[- y[[n + i + 1]]^2] + Exp[- y[[n - i + 1]]^2]) , { i, n
 
 
 ThermalCalculationsS0Z[y_List, r_List, n_ ] := Module[ { Z },
-
 Z = PlasmaDispersionFunctionZ[y];
 
+(*Return*)
 Fold[ r[[#2]] (#1 + Z[[n + #2 + 1]] + Z[[n - #2 + 1]]) &, 0, Reverse[Range[1, n]]]
 ];
 
