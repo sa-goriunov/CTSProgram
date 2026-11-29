@@ -27,7 +27,7 @@ Forward Modelling of Collective Thomson Scattering for Wendelstein 7-X Plasmas: 
 
 
 ThermalCalculationsR = Compile[ { { x, _Real }, { n, _Integer } }, Module[ { r },
-r = Table[ 1.0, {n+2} ];
+r = Table[ 0.0, {n+2} ];
 Do[ r[[i]] = 1 / ( r[[i+1]] + 2 i / x ), { i, n + 1, 1, -1} ];
 (*Return*) r
 ]
@@ -42,7 +42,9 @@ Do[ B = r[[i]] ( 1 + B ), { i, n+1, 1, -1} ];
 , CompilationTarget->"C" ];
 
 
-ThermalCalculationsY[W_List, Wc_, Vt_, kp_, n_] := Table[ (W[[j]] - i Wc)/(Sqrt[2] kp Vt), {i, -n, n}, {j, 1, Length[W]}];
+ThermalCalculationsY = Compile[ { { W, _Real, 1 }, { Wc, _Real }, { Vt, _Real }, { kp, _Real }, { n, _Integer } },
+Table[ (W[[j]] - i Wc)/(Sqrt[2] kp Vt), {i, -n, n}, {j, 1, Length[W]} ]
+, CompilationTarget->"C" ];
 
 
 ThermalCalculationsS0Exp = Compile[ { { y, _Real, 2 }, { r, _Real, 1 }, { n, _Integer } }, Module[ { S },
