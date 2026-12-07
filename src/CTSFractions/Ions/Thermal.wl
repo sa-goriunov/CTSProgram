@@ -27,7 +27,7 @@ X = Table[ (K["ks"] PlasmaParams["Ions"][[i]]["LarmorRi"])^2 / 2,  { i, Length[P
 L = Table[
         Ceiling[
             X[[i]] Sinh[beta] /. FindRoot[ Cosh[beta] - beta Sinh[beta] == 
-                                         Log[ delta Abs[K["kp"]] PlasmaParams["Ions"][[i]]["Vti"] / (4 Pi X[[i]] PlasmaParams["Ions"][[i]]["Z"]^2 PlasmaParams["Ions"][[i]]["ni/ne"]) ] / X[[i]], {beta, 1.5}]
+                                         Log[ delta Abs[K["kp"]] PlasmaParams["Ions"][[i]]["Vti"] / (4 Pi X[[i]] PlasmaParams["Ions"][[i]]["Z"]^2 PlasmaParams["Ions"][[i]]["ni/ne"]) ] / X[[i]], {beta, 1.2}]
     ],
     { i, Length[PlasmaParams["Ions"]]}];
 
