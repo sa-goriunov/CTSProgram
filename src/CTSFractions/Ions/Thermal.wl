@@ -43,7 +43,7 @@ SalpeterAlpha = 1 / (K["k"] PlasmaParams["DebyeL"]);
 
 
 H = SalpeterAlpha^2 Sum[PlasmaParams["Ions"][[i]]["Z"]^2 PlasmaParams["Ions"][[i]]["ni/ne"](PlasmaParams["Te"]/PlasmaParams["Ti"])
-                    (1 + ( W / (Sqrt[2] PlasmaParams["Ions"][[i]]["Vti"] K["kp"]) ) * ( ThermalCalculationsS0Z[ y[[i]], r[[i]], L[[i]]] + Map[ PlasmaDispersionFunctionZ, y[[i, L[[i]] + 1]]] ) / ( 1 + 2 B0[[i]] ) ), { i, Length[PlasmaParams["Ions"]]}];
+                    (1 + ( W / (Sqrt[2] PlasmaParams["Ions"][[i]]["Vti"] K["kp"]) ) * ( ThermalCalculationsS0Z[ y[[i]], r[[i]], L[[i]]] + PlasmaDispersionFunctionZ[y[[i, L[[i]] + 1]]] ) / ( 1 + 2 B0[[i]] ) ), { i, Length[PlasmaParams["Ions"]]}];
 
 
 S0 = Sqrt[2 Pi] / Abs[K["kp"]] * Sum[ PlasmaParams["Ions"][[i]]["Z"]^2 PlasmaParams["Ions"][[i]]["ni/ne"] (ThermalCalculationsS0Exp[ y[[i]], r[[i]], L[[i]]] + Exp[-y[[i, L[[i]] + 1]]^2]) / 

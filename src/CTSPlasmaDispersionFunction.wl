@@ -10,6 +10,13 @@ BeginPackage["CTS`PlasmaDispersionFunction`"];
 PlasmaDispersionFunctionZ::usage = "PlasmaDispersionFunctionZ[x_List] calculates the plasma dispersion function with real arguments x.";
 
 
+            ImOfFaddeevaWDeclaration::usage = "The declaration of LibraryFunction[\"w_im\"][x].";
+PlasmaDispersionFunctionZDeclaration::usage = "The declaration of PlasmaDispersionFunctionZ[x_List].";
+
+
+CTSZ::usage = "Subfunction for compiling PlasmaDispersionFunctionZDeclaration.";
+
+
 Begin["`Private`"];
 
 
@@ -23,21 +30,14 @@ FaddeevaPackage = CreateLibrary[ { FileNameJoin[{ParentDirectory[DirectoryName[$
 "Language" -> "C++", "IncludeDirectories" -> { FileNameJoin[{ParentDirectory[DirectoryName[$InputFileName]], "vendor", "Faddeeva package"}] } ];
 
 
-(*ImOfFaddeevaFunction = ForeignFunctionLoad[FaddeevaPackage, "w_im", {"CDouble"} -> "CDouble"];*)
-ImOfFaddeevaW = LibraryFunctionDeclaration["w_im", FaddeevaPackage, {"CDouble"} -> "CDouble"];
+ImOfFaddeevaWDeclaration = LibraryFunctionDeclaration["w_im", FaddeevaPackage, {"CDouble"} -> "CDouble"];
 
 
-PlasmaDispersionFunctionZ = FunctionCompile[ ImOfFaddeevaW, Function[ Typed[x, "CDouble"], (Sqrt[Pi] (I Exp[- x^2] - LibraryFunction["w_im"][x])) ] ];
+PlasmaDispersionFunctionZDeclaration = FunctionDeclaration[ CTSZ, Typed[ {"PackedArray"::["Real64", 1]} -> "PackedArray"::["ComplexReal64", 1]] @
+Function[ x, Map[ Sqrt[Pi] (I Exp[- #^2] - LibraryFunction["w_im"][#] ) &, x ] ]];
 
 
-(*Z = U/. NDSolve[{ U'[z] == -2(1 + z U[z]), U[0] == I Sqrt[Pi] }, U, {z, -50, 50}][[1]];*)
-
-
-(*Attributes[PlasmaDispersionFunctionZ] = {Listable};
-PlasmaDispersionFunctionZ[x_] := If[ Abs[x] <= 50, 
-                                     Z[x],
-                                 (*else*) 
-                                     I Sqrt[Pi] Exp[- x^2] - 1 / x - 1 / (2 x^3)];*)
+PlasmaDispersionFunctionZ = FunctionCompile[ {ImOfFaddeevaWDeclaration, PlasmaDispersionFunctionZDeclaration}, Function[Typed[ x, "PackedArray"::["Real64", 1]], CTSZ[x]] ];
 
 
 End[];

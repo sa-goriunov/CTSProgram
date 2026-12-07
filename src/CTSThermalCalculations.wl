@@ -55,20 +55,15 @@ Do[ S = r[[i]] ( S + Exp[- y[[n + i + 1]]^2] + Exp[- y[[n - i + 1]]^2]) , { i, n
 , CompilationTarget->"C" ];
 
 
-(*ThermalCalculationsS0Z[y_List, r_List, n_ ] := Module[ { Z },
-(*Z = PlasmaDispersionFunctionZ[y];*)
-
-(*Return*)
-Fold[ r[[#2]] (#1 + Z[y[[n + #2 + 1]]] + Z[y[[n - #2 + 1]]]) &, 0, Reverse[Range[1, n]]]
-];*)
-
-
-ThermalCalculationsS0Z[y_List, r_List, n_ ] := Module[ { Z },
-
-Z = Map[ PlasmaDispersionFunctionZ, y, {2}];
-
-(*Return*)
-Fold[ r[[#2]] (#1 + Z[[n + #2 + 1]] + Z[[n - #2 + 1]]) &, 0, Reverse[Range[1, n]]]
+ThermalCalculationsS0Z =
+FunctionCompile[ {ImOfFaddeevaWDeclaration, PlasmaDispersionFunctionZDeclaration},
+Function[ { Typed[y, "PackedArray"::["Real64", 2]], Typed[r, "ListVector"::["CDouble"]], Typed[n, "Integer32"] },
+Module[ { S },
+S = Table[ 0.0 + 0.0 I, { i, Dimensions[y][[2]]} ];
+Do[ S = r[[i]] ( S + CTSZ[y[[n + i + 1]]]+ CTSZ[y[[n - i + 1]]] ) , { i, n, 1, -1}];
+(*Return*) S
+]
+]
 ];
 
 
