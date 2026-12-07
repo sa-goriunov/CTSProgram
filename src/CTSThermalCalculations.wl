@@ -48,15 +48,24 @@ Table[ (W[[j]] - i Wc)/(Sqrt[2] kp Vt), {i, -n, n}, {j, 1, Length[W]} ]
 
 
 ThermalCalculationsS0Exp = Compile[ { { y, _Real, 2 }, { r, _Real, 1 }, { n, _Integer } }, Module[ { S },
-S = Table[ 0.0,{i, Dimensions[y][[2]]} ];
+S = Table[ 0.0, { i, Dimensions[y][[2]]} ];
 Do[ S = r[[i]] ( S + Exp[- y[[n + i + 1]]^2] + Exp[- y[[n - i + 1]]^2]) , { i, n, 1, -1}];
 (*Return*) S
 ]
 , CompilationTarget->"C" ];
 
 
+(*ThermalCalculationsS0Z[y_List, r_List, n_ ] := Module[ { Z },
+(*Z = PlasmaDispersionFunctionZ[y];*)
+
+(*Return*)
+Fold[ r[[#2]] (#1 + Z[y[[n + #2 + 1]]] + Z[y[[n - #2 + 1]]]) &, 0, Reverse[Range[1, n]]]
+];*)
+
+
 ThermalCalculationsS0Z[y_List, r_List, n_ ] := Module[ { Z },
-Z = PlasmaDispersionFunctionZ[y];
+
+Z = Map[ PlasmaDispersionFunctionZ, y, {2}];
 
 (*Return*)
 Fold[ r[[#2]] (#1 + Z[[n + #2 + 1]] + Z[[n - #2 + 1]]) &, 0, Reverse[Range[1, n]]]

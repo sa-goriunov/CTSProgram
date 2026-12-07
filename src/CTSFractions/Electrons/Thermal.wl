@@ -37,7 +37,7 @@ y = ThermalCalculationsY[W, PlasmaParams["Wce"], PlasmaParams["Vte"], K["kp"], L
 SalpeterAlpha = 1 / (K["k"] PlasmaParams["DebyeL"]);
 
 
-H = SalpeterAlpha^2 ( 1 + ( W / (Sqrt[2] PlasmaParams["Vte"] K["kp"]) ) * (( ThermalCalculationsS0Z[ y, r, L] + PlasmaDispersionFunctionZ[ y[[L + 1]] ] ) / ( 1 + 2 B0 )) );
+H = SalpeterAlpha^2 ( 1 + ( W / (Sqrt[2] PlasmaParams["Vte"] K["kp"]) ) * (( ThermalCalculationsS0Z[ y, r, L] + Map[ PlasmaDispersionFunctionZ, y[[L + 1]] ] ) / ( 1 + 2 B0 )) );
 
 
 S0 = Sqrt[2 Pi] / (PlasmaParams["Vte"] Abs[K["kp"]]) ( ThermalCalculationsS0Exp[y, r, L] + Exp[ -y[[L + 1]]^2 ])/(1 + 2 B0);

@@ -27,7 +27,7 @@ X = Table[ (K["ks"] PlasmaParams["Ions"][[i]]["LarmorRi"])^2 / 2,  { i, Length[P
 L = Table[
         Ceiling[
             X[[i]] Sinh[beta] /. FindRoot[ Cosh[beta] - beta Sinh[beta] == 
-                                         Log[ delta Abs[K["kp"]] PlasmaParams["Ions"][[i]]["Vti"] / (2 Sqrt[2 Pi] PlasmaParams["Ions"][[i]]["Z"]^2 PlasmaParams["Ions"][[i]]["ni/ne"]) ] / X[[i]], {beta, 1.5}]
+                                         Log[ delta Abs[K["kp"]] PlasmaParams["Ions"][[i]]["Vti"] / (4 Pi X[[i]] PlasmaParams["Ions"][[i]]["Z"]^2 PlasmaParams["Ions"][[i]]["ni/ne"]) ] / X[[i]], {beta, 1.5}]
     ],
     { i, Length[PlasmaParams["Ions"]]}];
 
@@ -43,7 +43,7 @@ SalpeterAlpha = 1 / (K["k"] PlasmaParams["DebyeL"]);
 
 
 H = SalpeterAlpha^2 Sum[PlasmaParams["Ions"][[i]]["Z"]^2 PlasmaParams["Ions"][[i]]["ni/ne"](PlasmaParams["Te"]/PlasmaParams["Ti"])
-                    (1 + ( W / (Sqrt[2] PlasmaParams["Ions"][[i]]["Vti"] K["kp"]) ) * ( ThermalCalculationsS0Z[ y[[i]], r[[i]], L[[i]]] + PlasmaDispersionFunctionZ[y[[i, L[[i]] + 1]]] ) / ( 1 + 2 B0[[i]] ) ), { i, Length[PlasmaParams["Ions"]]}];
+                    (1 + ( W / (Sqrt[2] PlasmaParams["Ions"][[i]]["Vti"] K["kp"]) ) * ( ThermalCalculationsS0Z[ y[[i]], r[[i]], L[[i]]] + Map[ PlasmaDispersionFunctionZ, y[[i, L[[i]] + 1]]] ) / ( 1 + 2 B0[[i]] ) ), { i, Length[PlasmaParams["Ions"]]}];
 
 
 S0 = Sqrt[2 Pi] / Abs[K["kp"]] * Sum[ PlasmaParams["Ions"][[i]]["Z"]^2 PlasmaParams["Ions"][[i]]["ni/ne"] (ThermalCalculationsS0Exp[ y[[i]], r[[i]], L[[i]]] + Exp[-y[[i, L[[i]] + 1]]^2]) / 
