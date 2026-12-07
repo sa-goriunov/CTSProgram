@@ -19,7 +19,8 @@ Needs["CTS`WaveVector`"];
 GeometricalFormFactorG[W_List, DiagnosticParams_Association, PlasmaParams_Association] := Module[{ uIn, vIn, uSc, vSc,
                                                                                     epsilon1In, epsilon2In, epsilon3In,
                                                                                     epsilon1Sc, epsilon2Sc, epsilon3Sc,
-                                                                                          nIn, nSc, EIn, ESc, eIn, eSc,
+                                                                                               nIn, nSc, EIn, ESc, eIn, 
+                                                                                        eSc, eSc2Old, eSc1, eSc2, eSc3,
                                                                                     gammaIn, gammaSc, deltaIn, deltaSc},
 
 
@@ -53,8 +54,14 @@ ESc = Table[ {{epsilon1Sc[[i]], I epsilon2Sc[[i]], 0}, {- I epsilon2Sc[[i]], eps
 
 (*e is the un-normalized polarization vector for an electromagnetic wave with frequency W and polarization ModeType, propagating in a uniform magnetized plasma PlasmaParams with angle alpha to the local B-field*)
 eIn = { 1, I epsilon2In / (epsilon1In - nIn^2), nIn^2 Sin[2 DiagnosticParams["alphaIn"]] / ( 2 (nIn^2 Sin[DiagnosticParams["alphaIn"]]^2 - epsilon3In) ) };
-eSc = Table[ RotationMatrix[DiagnosticParams["phi"], {0, 0, 1}] .
-{ 1, I epsilon2Sc[[i]] / (epsilon1Sc[[i]] - nSc[[i]]^2), nSc[[i]]^2 Sin[2 DiagnosticParams["alphaSc"]] / ( 2 (nSc[[i]]^2 Sin[DiagnosticParams["alphaSc"]]^2 - epsilon3Sc[[i]]) ) }, {i, 1, Length[W]} ];
+(* eSc is rotated on DiagnosticParams["phi"] around the z axis, so it's { Cos[phi] - eSc2 Sin[phi], Sin[phi] + eSc2 Cos[phi], eSc3 },
+where { eSc1, eSc2, eSc3 } is the eSc vector for wave in direction parallel with the incident wave; eSc coords are calculated as such for the eIn *)
+eSc2Old = I epsilon2Sc / (epsilon1Sc - nSc^2);
+eSc1 = Cos[DiagnosticParams["phi"]] - eSc2Old Sin[DiagnosticParams["phi"]];
+eSc2 = Sin[DiagnosticParams["phi"]] + eSc2Old Cos[DiagnosticParams["phi"]];
+eSc3 = nSc^2 Sin[2 DiagnosticParams["alphaSc"]] / ( 2 (nSc^2 Sin[DiagnosticParams["alphaSc"]]^2 - epsilon3Sc) );
+
+eSc = Table[{ eSc1[[i]], eSc2[[i]], eSc3[[i]] }, {i, 1, Length[W]} ];
 
 
 gammaIn = (uIn Sin[DiagnosticParams["alphaIn"]]^2)^2 + 4 uIn (1 - vIn)^2 Cos[DiagnosticParams["alphaIn"]]^2;
