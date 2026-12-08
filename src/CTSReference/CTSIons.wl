@@ -11,8 +11,9 @@ BeginPackage["CTS`Ions`"];
  IonD::usage = "IonD_Association is a set of information about the deuterium ion.";
  IonT::usage =   "IonT_Association is a set of information about the tritium ion.";
 IonLi::usage =  "IonLi_Association is a set of information about the lithium ion.";
- IonO::usage =    "IonO_Association is a set of information about the oxygen ion.";
  IonC::usage =    "IonC_Association is a set of information about the carbon ion.";
+ IonO::usage =    "IonO_Association is a set of information about the oxygen ion.";
+ IonW::usage =  "IonW_Association is a set of information about the tungsten ion.";
 
 
 Begin["`Private`"];
@@ -25,9 +26,10 @@ Begin["`Private`"];
 
 
 (*Src: https://iupac.qmul.ac.uk/AtWt/*)
-IonLi = <|"Z" -> 3, "A" ->  6.946  (*Da*)|>;
- IonO = <|"Z" -> 8, "A" -> 15.9991 (*Da*)|>;
- IonC = <|"Z" -> 6, "A" -> 12.0112 (*Da*)|>;
+IonLi = <|"Z" ->  3, "A" ->   6.946  (*Da*)|>;
+ IonC = <|"Z" ->  6, "A" ->  12.0112 (*Da*)|>;
+ IonO = <|"Z" ->  8, "A" ->  15.9991 (*Da*)|>;
+ IonW = <|"Z" -> 74, "A" -> 183.841  (*Da*)|>;
 
 
 End[];

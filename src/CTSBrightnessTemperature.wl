@@ -24,9 +24,9 @@ Options[CTSBrightnessTemperatureT] = {"Noise" -> 0};
 
 
 CTSBrightnessTemperatureT[F_List, PlasmaParamsInit_Association, DiagnosticParamsInit_Association, ElectronsFractions_List, IonsFractions_List, delta_, OptionsPattern[]] := Module[{w, W, K, G, He, Hi, Se0, Si0, T,
-                                                                                                                                                                   LongitudinalDielectricFunctionE,
-                                                                                                                                                                    PlasmaParams, DiagnosticParams,
-                                                                                                                                                     ElectronsFractionsParams, IonsFractionsParams},
+                                                                                                                                                                                     LongitudinalDielectricFunctionE,
+                                                                                                                                                                                      PlasmaParams, DiagnosticParams,
+                                                                                                                                                                       ElectronsFractionsParams, IonsFractionsParams},
 
 
     PlasmaParams =     PlasmaParamsInitialization[    PlasmaParamsInit];
